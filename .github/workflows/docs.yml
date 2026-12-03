@@ -1,0 +1,28 @@
+# Regenerate docs/docs/ (and the Goober gallery on docs/index.html) from the code in goober-swarm/goober-swarm.
+# Runs every 30 minutes and on demand (Actions -> docs -> Run workflow); commits only when something changed.
+# GitHub Pages then serves docs/ at https://goober-swarm.github.io/.
+name: docs
+on:
+  schedule: [{cron: "*/30 * * * *"}]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: docs
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: goober-swarm/goober-swarm
+          path: app
+      - name: Generate
+        run: GOOBER_SITE="$PWD/docs" python3 app/scripts/gen_docs.py
+      - name: Commit if changed
+        run: |
+          git add docs
+          if git diff --cached --quiet; then echo "docs already up to date"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Regenerate docs from goober-swarm@$(git -C app rev-parse --short HEAD)"
+          git push
