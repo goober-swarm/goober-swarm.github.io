@@ -87,13 +87,32 @@
   .credit { color:var(--dim); text-decoration:none; } .credit:hover { color:var(--fg); }
   @media (max-width: 760px) { .dlgrid { grid-template-columns:1fr; } }
   @media (max-width: 760px) { .two { grid-template-columns:1fr; } section { padding:44px 0; } }
+  /* phones: nothing wider than the screen; the section links fold into a menu */
+  .grid > *, .two > *, .dlgrid > *, figure { min-width:0; }
+  pre { max-width:100%; overflow-x:auto; }
+  img, svg, video { max-width:100%; }
+  nav .navlinks { display:contents; }
+  nav .menu { display:none; background:none; border:1px solid var(--line); color:var(--fg); border-radius:8px; padding:3px 10px; font-size:16px; cursor:pointer; }
+  @media (max-width: 860px) {
+    nav .wrap { flex-wrap:wrap; height:auto; min-height:54px; overflow:visible; gap:10px 14px; padding-top:8px; padding-bottom:8px; }
+    nav .menu { display:block; order:9; }
+    nav .gh { margin-left:auto; }
+    nav .navlinks { display:none; order:10; width:100%; flex-direction:column; gap:2px; padding:6px 0 4px; border-top:1px solid var(--line); }
+    nav.open .navlinks { display:flex; }
+    nav .navlinks a { padding:9px 4px; font-size:16px; }
+  }
+  @media (max-width: 640px) { pre { white-space:pre-wrap; overflow-wrap:anywhere; } }
+  @media (max-width: 480px) { nav .gh, nav .coffee { display:none; } nav .menu { margin-left:auto; } }
+  @media (max-width: 420px) { .wrap { padding:0 14px; } .dlcard { padding:18px 16px; } }
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <b>GOOBER SWARM</b>
-  <a class="dl" href="#download">⬇ Download</a><a href="#demo">Demo</a><a href="#seeing">👁 Seeing</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#goobers">The Goobers</a><a href="#start">Get started</a><a href="#mcp">MCP</a><a href="docs/" style="color:var(--fg)">📖 Docs</a>
+  <a class="dl" href="#download">⬇ Download</a>
+  <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
+  <span class="navlinks" onclick="if(event.target.tagName==='A')toggleMenu(document.querySelector('nav .menu'),false)"><a href="#demo">Demo</a><a href="#seeing">👁 Seeing</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#goobers">The Goobers</a><a href="#start">Get started</a><a href="#mcp">MCP</a><a href="docs/" style="color:var(--fg)">📖 Docs</a></span>
   <a class="gh" href="https://github.com/goober-swarm/goober-swarm">★ GitHub</a>
   <a class="coffee" href="https://buymeacoffee.com/sloev" target="_blank" rel="noopener">☕ Donate</a>
 </div></nav>
@@ -442,6 +461,12 @@ xdg-open http://127.0.0.1:5700
   }
   function closeDonate() { clearInterval(dlTimer); document.getElementById('donate').classList.remove('open'); }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDonate(); });
+</script>
+<script>
+function toggleMenu(b, open) {
+  const n = b.closest('nav'), on = open ?? !n.classList.contains('open');
+  n.classList.toggle('open', on); b.setAttribute('aria-expanded', on); b.textContent = on ? '✕' : '☰';
+}
 </script>
 </body>
 </html>
