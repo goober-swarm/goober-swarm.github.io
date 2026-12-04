@@ -33,7 +33,7 @@
 </div>
 <script>
   const inv = location.hash.slice(1);
-  if (!/^endpoint[a-z2-7]+\.[\w-]{8,40}$/.test(inv)) {
+  if (!/^(endpoint[a-z2-7]+|cx\.[ybndrfg8ejkmcpqxot1uwisza345h769]{52})\.[\w-]{8,40}$/.test(inv)) {
     document.getElementById('ok').style.display = 'none'; document.getElementById('bad').style.display = '';
   } else {
     document.getElementById('open').href = 'http://127.0.0.1:5700/#join=' + encodeURIComponent(inv);
