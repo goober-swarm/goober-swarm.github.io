@@ -11,7 +11,7 @@ function open() {
   if (!saved.ask) keep({ ask: Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('') })
   const w = ws = new WebSocket('ws://127.0.0.1:4799/bridge')
   let stop = false
-  w.onopen = () => { log('the app answers'); w.send(JSON.stringify({ t: 'hello', v: 1, to, ap: 'corvax-test/1', ask: saved.ask, token: saved.token })) }
+  w.onopen = () => { log('the app answers'); w.send(JSON.stringify({ t: 'hello', v: 1, to, ap: 'corvax-test/1', ask: saved.ask, token: saved.token, page: location.href })) }
   w.onclose = () => { if (w !== ws) return; ws = null; log('closed'); if (!stop) timer = setTimeout(open, 2000) }
   w.onmessage = e => {
     if (w !== ws) return
