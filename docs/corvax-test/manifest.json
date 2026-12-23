@@ -1,0 +1,2 @@
+{ "name": "CORVAX phone test", "short_name": "CORVAX test", "id": "/corvax-test/", "start_url": "/corvax-test/", "scope": "/corvax-test/", "display": "standalone",
+  "background_color": "#0d1117", "theme_color": "#0d1117", "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }, { "src": "icon.png", "sizes": "512x512", "type": "image/png" }] }
