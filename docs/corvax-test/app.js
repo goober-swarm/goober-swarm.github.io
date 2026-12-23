@@ -28,7 +28,8 @@ function open() {
 }
 $('start').onclick = () => { if (!ws) open() }
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden || !ws) return
+  if (document.hidden) return
+  if (!ws) { if (saved.token) open(); return }      // the Open button in the app brings back this tab, without loading it again
   const w = ws, at = Date.now()
   if (w.readyState === 1) w.send('{"t":"ping"}')
   setTimeout(() => { if (ws === w && pong < at) { log('no answer after coming back: opening again'); ws = null; w.close(); open() } }, 2000)
