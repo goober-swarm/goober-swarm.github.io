@@ -32,7 +32,7 @@ async function permission () {
 async function session () {
   const t = performance.now(), w = await open()
   show('app', `works (${secs(performance.now() - t)})`, 'good')
-  $('say').textContent = peer ? 'It works. Now switch between Wi-Fi and mobile data, and wait for replies to come back.' : 'The app answers. Open the link from your computer to test the rest.'
+  $('say').textContent = peer ? 'The app answers. Looking for the computer at home…' : 'The app answers. Open the link from your computer to test the rest.'
   note('reached the app on this phone')
   await ask(w, { t: 'echo' })
   while (on) {
@@ -40,12 +40,13 @@ async function session () {
       const a = await ask(w, { t: 'ping', to: peer, n: ++n })
       if (a.ok) {
         ok++
-        if (first === null) { first = performance.now() - opened; note(`first reply ${secs(first)} after opening the page`) }
+        if (first === null) { first = performance.now() - opened; note(`first reply ${secs(first)} after opening the page`)
+          $('say').textContent = 'Everything works. Now switch between Wi-Fi and mobile data, and wait for the replies to come back.' }
         if (lastGood) longest = Math.max(longest, performance.now() - lastGood)
         lastGood = performance.now()
         if (a.path !== path) { path = a.path; note(`${path}, ${a.ms} ms`) }
         show('home', `${a.path}, ${a.ms} ms`, 'good')
-      } else { lost++; show('home', a.error, 'bad'); note(`no reply: ${a.error}`) }
+      } else { lost++; const why = a.error.startsWith('no record') ? 'not found: is it running?' : a.error; show('home', why, 'bad'); note(`no reply: ${why}`) }
       show('pause', longest ? secs(longest) : '–'); show('count', `${ok} back, ${lost} lost`)
     }
     await sleep(2000)
