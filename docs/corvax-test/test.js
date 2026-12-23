@@ -18,6 +18,8 @@ function open () {
 // One question at a time; the answer to it, or an error when the connection ends or stays silent.
 function ask (w, q, within = 40000) {
   return new Promise((resolve, reject) => {
+    // it may have ended since the last question, and sending would then fail silently: Chrome ends it for a page in the background
+    if (w.readyState !== 1) return reject(new Error('closed'))
     const t = setTimeout(() => { w.close(); reject(new Error('no answer')) }, within)
     w.onclose = () => { clearTimeout(t); reject(new Error('closed')) }
     w.onmessage = e => { clearTimeout(t); resolve(JSON.parse(e.data)) }
