@@ -1,5 +1,6 @@
 # Regenerate docs/docs/ (and the Goober gallery on docs/index.html) from the code in goober-swarm/goober-swarm.
 # Runs every 30 minutes and on demand (Actions -> docs -> Run workflow); commits only when something changed.
+# It also builds the phone app into docs/app/ when it changed and its own tests pass. Neither part can stop the other.
 # GitHub Pages then serves docs/ at https://goober-swarm.github.io/.
 name: docs
 on:
@@ -9,7 +10,35 @@ permissions:
   contents: write
 concurrency: docs
 jobs:
+  # Tests the phone app in Chromium. A job of its own, which can't write to this repository: it installs a package.
+  phone:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      tested: ${{ steps.test.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: goober-swarm/goober-swarm, path: app, persist-credentials: false}
+      - name: Is there anything new?
+        id: new
+        run: |
+          python3 app/scripts/build_phone_app.py "$RUNNER_TEMP/phone"
+          if diff -rq "$RUNNER_TEMP/phone" docs/app; then echo "the phone app is up to date"; else echo "yes=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Test it
+        id: test
+        if: steps.new.outputs.yes
+        run: |
+          npm install --silent --no-save --prefix "$RUNNER_TEMP/pw" playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium-headless-shell
+          cd app/orchestrator
+          PLAYWRIGHT="$RUNNER_TEMP/pw/node_modules/playwright" PHONE_BROWSER=required python3 -m unittest tests/test_phone_app.py
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
   generate:
+    needs: phone
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +47,21 @@ jobs:
           repository: goober-swarm/goober-swarm
           path: app
       - name: Generate
+        id: docs
+        continue-on-error: true
         run: GOOBER_SITE="$PWD/docs" python3 app/scripts/gen_docs.py
+      - name: Undo half-made docs
+        if: steps.docs.outcome == 'failure'
+        run: git checkout -- docs && git clean -fdq docs
+      - uses: actions/checkout@v4
+        if: needs.phone.outputs.tested
+        with:
+          repository: goober-swarm/goober-swarm
+          path: phone
+          ref: ${{ needs.phone.outputs.tested }}
+      - name: Build the phone app that was tested
+        if: needs.phone.outputs.tested
+        run: python3 phone/scripts/build_phone_app.py docs/app
       - name: Commit if changed
         run: |
           git add docs
@@ -26,3 +69,6 @@ jobs:
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Regenerate docs from goober-swarm@$(git -C app rev-parse --short HEAD)"
           git push
+      - name: Say so when the docs failed
+        if: steps.docs.outcome == 'failure'
+        run: echo "The docs could not be generated, and were left as they were." && exit 1
