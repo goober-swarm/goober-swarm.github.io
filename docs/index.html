@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Goober Swarm: a free-tier swarm of AI coding agents in a VM</title>
-<meta name="description" content="Self-hosted swarm of 22 AI coding CLIs (almost all free) that split real work and build in parallel, sandboxed in a KVM virtual machine, with a web UI and an MCP server." />
+<meta name="description" content="Self-hosted swarm of 22 AI coding CLIs (almost all free) that split real work and build in parallel, sandboxed in a virtual machine, with a web UI and an MCP server." />
 <meta property="og:title" content="Goober Swarm" />
 <meta property="og:description" content="22 AI coding CLIs (almost all free) working in parallel inside an isolated VM. Web UI + MCP." />
 <meta property="og:image" content="img/aquarium.png" />
@@ -71,7 +71,7 @@
   .btn.coffee, .coffee { background:#ffdd00; color:#0d1117 !important; }
   nav .coffee { padding:5px 12px; border-radius:20px; font-weight:700; font-size:13px; text-decoration:none; }
   nav .dl { color:var(--fg); }
-  .dlgrid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; }
+  .dlgrid { display:grid; grid-template-columns:1fr 1fr; gap:18px; } .dlcard.wide { grid-column:1 / -1; } button.btn { border:0; }
   .dlcard { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
   .dlcard h3 { margin:0 0 4px; font-size:20px; } .dlcard p, .dlcard li { color:#c9d1d9; font-size:15px; }
   .dlcard .btn { margin:6px 8px 0 0; cursor:pointer; font-size:15px; font-family:inherit; }
@@ -121,38 +121,58 @@
   <div><span class="badge">open source</span><span class="badge">free tiers first</span><span class="badge">runs in a VM</span></div>
   <h1 style="margin-top:18px">Meet the <span>Goober Swarm</span></h1>
   <p class="lead">Twenty-two AI coding CLIs (Codex, Antigravity, Copilot, Grok, OpenCode, Claude Code and friends), almost all on free tiers, working
-    <b>together and in parallel</b> on real code. They're sandboxed in a disposable KVM virtual machine, and you drive them
+    <b>together and in parallel</b> on real code. They're sandboxed in a disposable virtual machine, and you drive them
     from one web app or from any MCP client.</p>
   <div class="cta">
-    <a class="btn p" href="https://github.com/goober-swarm/goober-swarm/releases/latest/download/GooberSwarm-x86_64.AppImage" onclick="return askDonate(event)">⬇ Download AppImage</a>
+    <a class="btn p" href="https://github.com/goober-swarm/goober-swarm/releases/latest/download/GooberSwarm-x86_64.AppImage" onclick="return askDonate(event)">🐧 Download for Linux</a>
+    <a class="btn p" href="#mac">🍎 Get it for Mac</a>
     <a class="btn s" href="docs/">Read the docs</a>
     <a class="btn s" href="https://github.com/goober-swarm/goober-swarm">View the source</a>
     <a class="btn coffee" href="https://buymeacoffee.com/sloev" target="_blank" rel="noopener">☕ Buy me a coffee</a>
   </div>
-  <p style="color:var(--dim);font-size:14px;margin:12px 0 0">For Ubuntu, Linux Mint & friends · free & open source</p>
+  <p style="color:var(--dim);font-size:14px;margin:12px 0 0">For Ubuntu, Linux Mint & friends, and Apple silicon Macs (preview) · free & open source</p>
   <img class="goobers" src="img/goobers.png" alt="The Goobers, each with its own colour and creature avatar" />
 </div></header>
 
 <section id="download"><div class="wrap">
   <h2>Download</h2>
-  <p class="sub">One file for Ubuntu, Linux Mint and other Debian-based distros with KVM. The VM is built on your own
-    machine on first run, so there's no giant disk image to download.</p>
+  <p class="sub">A small app for Linux and for Apple silicon Macs. It builds the VM on your own computer the first time
+    (20–60 min, ~25 GB disk), so there's no giant disk image to download. After that it starts in about a minute.
+    <a href="docs/install.html">Every step, updating and removing →</a></p>
   <div class="dlgrid">
     <div class="dlcard">
-      <h3>🐧 AppImage</h3>
-      <p>Download, make it executable, run. On first run it:</p>
+      <h3>🐧 Linux: AppImage</h3>
+      <p>Ubuntu, Linux Mint and other Debian-based distros, x86_64 with KVM.</p>
       <ol>
-        <li>installs the host tools it needs (asks for your password),</li>
-        <li>builds the VM with every agent CLI (20–60 min, ~25 GB disk),</li>
-        <li>opens the app in its own window. Closing it shuts the VM down.</li>
+        <li><a href="https://github.com/goober-swarm/goober-swarm/releases/latest/download/GooberSwarm-x86_64.AppImage" onclick="return askDonate(event)">Download the AppImage</a>.</li>
+        <li>In a terminal, in your download folder:</li>
+      </ol>
+<pre>chmod +x GooberSwarm-x86_64.AppImage
+./GooberSwarm-x86_64.AppImage</pre>
+      <ol start="3">
+        <li>Say yes to installing the tools and building the VM.</li>
+        <li>The app opens in its own window. Closing it shuts the VM down.</li>
       </ol>
       <a class="btn p" href="https://github.com/goober-swarm/goober-swarm/releases/latest/download/GooberSwarm-x86_64.AppImage" onclick="return askDonate(event)">⬇ Download AppImage</a>
       <a class="btn s" href="https://github.com/goober-swarm/goober-swarm/releases/latest">Release notes</a>
-<pre style="margin-top:14px">chmod +x GooberSwarm-x86_64.AppImage
-./GooberSwarm-x86_64.AppImage</pre>
-      <small>Logins, keys and the workspace stay in <code>~/.local/share/goober-swarm</code>, inside the VM's disk.</small>
     </div>
-    <div class="dlcard">
+    <div class="dlcard" id="mac">
+      <h3>🍎 macOS: Apple silicon (preview)</h3>
+      <p>M1 or newer, macOS 13 or newer. Not for Intel Macs.</p>
+      <ol>
+        <li>Open Terminal (Cmd-Space, type <i>Terminal</i>) and paste:</li>
+      </ol>
+<pre id="maccmd" style="white-space:pre-wrap;overflow-wrap:anywhere">curl -fsSL https://github.com/goober-swarm/goober-swarm/releases/latest/download/install-macos.sh | bash</pre>
+      <ol start="2">
+        <li><b>Goober Swarm</b> lands in Applications and opens. Click <i>Install</i>, then <i>Build</i>.</li>
+        <li>The app opens in its own window. Quit it with Cmd-Q to shut the VM down.</li>
+      </ol>
+      <button class="btn p" type="button" onclick="copyMac(this)">Copy the command</button>
+      <a class="btn s" href="docs/install.html#macos">All the steps</a>
+      <p style="margin-top:12px"><small>New, and still waiting for its first full run on a real Mac.
+        <a href="https://github.com/goober-swarm/goober-swarm/issues/274">Tell us how it goes</a>.</small></p>
+    </div>
+    <div class="dlcard wide">
       <h3>📦 Source code</h3>
       <p>Prefer the terminal, or another distro? Grab the source and use <code>./vm.sh</code> (<a href="#start">steps below</a>).</p>
       <a class="btn s" href="https://github.com/goober-swarm/goober-swarm/archive/refs/heads/main.zip">⬇ .zip</a>
@@ -430,8 +450,8 @@
 
 <section id="start"><div class="wrap">
   <h2>Get started</h2>
-  <p class="sub">The <a href="#download">AppImage</a> does all of this for you. From source: you need a Linux host
-    (Ubuntu/Debian) with hardware virtualization. <code>./vm.sh deps</code> installs the host tools, and the base image
+  <p class="sub">The <a href="#download">Linux and Mac apps</a> do all of this for you. From source: you need Ubuntu/Debian
+    with hardware virtualization, or an Apple silicon Mac. <code>./vm.sh deps</code> installs the host tools, and the base image
     installs every CLI for you.</p>
   <div class="two">
     <div>
@@ -439,7 +459,7 @@
 git clone https://github.com/goober-swarm/goober-swarm
 cd goober-swarm
 
-<span class="c"># 2. host tools: qemu, packer, xorriso, KVM access</span>
+<span class="c"># 2. host tools: qemu, packer, xorriso</span>
 ./vm.sh deps
 
 <span class="c"># 3. build the base image (Ubuntu 24.04 + all CLIs)</span>
@@ -449,7 +469,7 @@ cd goober-swarm
 ./vm.sh up
 
 <span class="c"># 5. open the app</span>
-xdg-open http://127.0.0.1:5700
+xdg-open http://127.0.0.1:5700   <span class="c"># Mac: open</span>
 
 <span class="c"># shut down cleanly (ACPI, no password prompt)</span>
 ./vm.sh down</pre>
@@ -462,9 +482,8 @@ xdg-open http://127.0.0.1:5700
       <li><b>Try 🎨 Demo task.</b> Then give the swarm real work: clone a repo from the Git panel and describe the change.</li>
     </ol>
   </div>
-  <p class="note">⚠ <b>Local only.</b> The web app and MCP server have no login of their own. QEMU forwards every port to
-    <code>127.0.0.1</code> only, so keep it that way. The VM's default user is <code>aiuser</code>/<code>aiuser</code>,
-    reachable only from your own machine on port 2222. Agents can only see the VM's <code>~/workspace</code>.</p>
+  <p class="note">⚠ <b>Local only.</b> QEMU forwards every port to <code>127.0.0.1</code> only, so keep it that way. You choose the web app's
+    password on your first visit, and the VM has no passwords: only the SSH key made on your computer opens it, on port 2222. Agents can only see the VM's <code>~/workspace</code>.</p>
 </div></section>
 
 <section id="docs"><div class="wrap">
@@ -520,6 +539,11 @@ xdg-open http://127.0.0.1:5700
 <script>
   const EMOJI = ['💜', '🦄', '🍕', '🐙', '🌈', '🔥', '✨', '🧃', '🛸', '🍩', '🐸', '🎈', '🪩', '🧠', '🦖'];
   document.getElementById('credit').textContent = 'with ' + EMOJI[Math.floor(Math.random() * EMOJI.length)] + ' from supernihil';
+  function copyMac(b) {
+    navigator.clipboard.writeText(document.getElementById('maccmd').textContent).then(() => {
+      b.textContent = '✓ Copied'; setTimeout(() => { b.textContent = 'Copy the command'; }, 2000);
+    });
+  }
   let dlTimer = null;
   function askDonate(e) {
     e.preventDefault();
