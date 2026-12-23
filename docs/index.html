@@ -8,6 +8,9 @@
 <meta property="og:title" content="Goober Swarm" />
 <meta property="og:description" content="22 AI coding CLIs (almost all free) working in parallel inside an isolated VM. Web UI + MCP." />
 <meta property="og:image" content="img/aquarium.png" />
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <style>
   :root { --bg:#0d1117; --panel:#161b22; --line:#30363d; --fg:#e6edf3; --dim:#8b949e; --blue:#58a6ff; --green:#3fb950; --purple:#bc8cff; --orange:#f78166; }
   * { box-sizing:border-box; }
@@ -32,11 +35,12 @@
   .dexcard p { font-size:13px; font-style:italic; margin:6px 0; color:#c9d1d9; }
   .dexcard small { color:#8b949e; font-size:11.5px; }
   nav { position:sticky; top:0; z-index:5; background:rgba(13,17,23,.85); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-  nav .wrap { display:flex; gap:18px; align-items:center; height:54px; overflow-x:auto; white-space:nowrap; }
-  nav b { color:var(--blue); font-family:ui-monospace, monospace; }
+  nav .wrap { display:flex; gap:12px; align-items:center; height:54px; overflow-x:auto; white-space:nowrap; }
+  nav b { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; color:var(--blue); font-family:ui-monospace, monospace; }
   nav a { color:var(--dim); text-decoration:none; font-size:14px; } nav a:hover { color:var(--fg); }
   nav .gh { margin-left:auto; color:var(--fg); border:1px solid var(--line); padding:5px 12px; border-radius:20px; }
   header.hero { padding:70px 0 30px; text-align:center; background:radial-gradient(ellipse at top, #12305a 0%, var(--bg) 60%); }
+  .herologo { display:block; margin:-46px auto -26px; }
   .hero h1 { font-size:clamp(38px, 7vw, 72px); margin:0; letter-spacing:-.02em; line-height:1.05; }
   .hero h1 span { background:linear-gradient(90deg, #58a6ff, #bc8cff, #f78166); -webkit-background-clip:text; background-clip:text; color:transparent; }
   .hero p.lead { font-size:clamp(17px, 2.4vw, 22px); color:#c9d1d9; max-width:760px; margin:18px auto 26px; }
@@ -109,7 +113,7 @@
 <body>
 
 <nav><div class="wrap">
-  <b>GOOBER SWARM</b>
+  <b><img src="img/logo-dark-mark.png" width="30" height="30" alt="" />GOOBER SWARM</b>
   <a class="dl" href="#download">⬇ Download</a>
   <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
   <span class="navlinks" onclick="if(event.target.tagName==='A')toggleMenu(document.querySelector('nav .menu'),false)"><a href="#demo">Demo</a><a href="#seeing">👁 Seeing</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#goobers">The Goobers</a><a href="#start">Get started</a><a href="#mcp">MCP</a><a href="docs/" style="color:var(--fg)">📖 Docs</a></span>
@@ -118,6 +122,7 @@
 </div></nav>
 
 <header class="hero"><div class="wrap">
+  <picture><source media="(prefers-reduced-motion: reduce)" srcset="img/logo-dark-256.png" /><source type="image/avif" srcset="img/logo-dark-animated.avif" /><img class="herologo" src="img/logo-dark-animated-256.webp" width="260" height="260" alt="" /></picture>
   <div><span class="badge">open source</span><span class="badge">free tiers first</span><span class="badge">runs in a VM</span></div>
   <h1 style="margin-top:18px">Meet the <span>Goober Swarm</span></h1>
   <p class="lead">Twenty-two AI coding CLIs (Codex, Antigravity, Copilot, Grok, OpenCode, Claude Code and friends), almost all on free tiers, working
