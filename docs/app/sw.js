@@ -1,12 +1,12 @@
 // Keeps the app's own files, so that it opens without a network. It never sees tasks or conversations: those don't
 // come over HTTP. scripts/build_phone_app.py fills in the two lines below.
-const VERSION = 'd41961f02f29';
+const VERSION = '85e8744f3578';
 const FILES = {
  "app.css": "sha256-rJvkkWv3du2dfdz3hEEUN8rmQYNolNrJ4webGB2OzgI=",
  "app.js": "sha256-X5nfDD7mm0d3HVdZqhacxs1R0xM0XLfgQgb4JDptRww=",
  "corvax.js": "sha256-qYvRK3/nTVXyyKp7zEBgv0aoQUfGLOt0p9T8O2p2fBY=",
- "device.js": "sha256-wppPsdYto00ITFwyO3/nwMmZMXLh+eAsl1DnmHLidMI=",
- "index.html": "sha256-B6xkivJjhkmCzx7vPigEpMD7fB37RD7PreaHTFoBhoQ=",
+ "device.js": "sha256-xFxb/59EQQM+HkUaQSm/3Q75aaF4r3VVO6WFzkQVpTk=",
+ "index.html": "sha256-Eae9ehaMmZBn3aX/S5Z08fqzcH85lZ/7sGPRbljoFXI=",
  "manifest.webmanifest": "sha256-2ZQLZ4LBlnr+2MaznuD/E7I4OYOlFNeslfOjM779R30=",
  "sample.js": "sha256-wuRJDsp/Plxm7Crbqd/fdCD6jdChf9BEwpxbH5a2jT8=",
  "screens.css": "sha256-TDxxjX31cP8VfPZf3Fu2Nvxm8cFJf8/EZAX7zu6e3HA=",
