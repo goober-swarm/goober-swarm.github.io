@@ -1,7 +1,7 @@
 # Regenerate docs/docs/ (and the Goober gallery on docs/index.html) from the code in goober-swarm/goober-swarm.
 # Runs every 30 minutes and on demand (Actions -> docs -> Run workflow); commits only when something changed.
 # It also builds the phone app into docs/app/ when it changed and its own tests pass. Neither part can stop the other.
-# GitHub Pages then publishes docs/, which people see at https://supernihil.party/sites/goober/.
+# GitHub Pages then publishes docs/, which people see at https://goober.supernihil.party/.
 name: docs
 on:
   schedule: [{cron: "*/30 * * * *"}]
