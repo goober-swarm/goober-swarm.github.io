@@ -4,10 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Goober Swarm: a free-tier swarm of AI coding agents in a VM</title>
+<link rel="canonical" href="https://supernihil.party/sites/goober/" />
+<script>if (location.hostname === 'goober-swarm.github.io') location.replace('https://supernihil.party/sites/goober/' + location.search + location.hash);</script>
 <meta name="description" content="Self-hosted swarm of 22 AI coding CLIs (almost all free) that split real work and build in parallel, sandboxed in a virtual machine, with a web UI, a phone app that connects peer to peer, and an MCP server." />
 <meta property="og:title" content="Goober Swarm" />
 <meta property="og:description" content="22 AI coding CLIs (almost all free) working in parallel inside an isolated VM. Web UI + MCP." />
-<meta property="og:image" content="img/aquarium.png" />
+<meta property="og:image" content="https://supernihil.party/sites/goober/img/aquarium.png" />
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -170,7 +172,7 @@
       </ul>
       <div class="cta" style="justify-content:flex-start">
         <a class="btn p" href="docs/phone-app.html#pairing">Pair your phone</a>
-        <a class="btn s" href="app/">Try it with sample data</a>
+        <a class="btn s" href="https://goober-swarm.github.io/app/">Try it with sample data</a>
       </div>
     </div>
     <figure>
@@ -586,7 +588,7 @@ xdg-open http://127.0.0.1:5700   <span class="c"># Mac: open</span>
 </div></section>
 
 <footer><div class="wrap">
-  <a class="credit" id="credit" href="https://supernihil.party" target="_blank">with 💜 from supernihil</a> ·
+  <a class="credit" id="credit" href="https://supernihil.party" target="_blank">with 💜 from supernihil</a> · <a href="https://supernihil.party/sites">more sites</a> ·
   <a href="https://buymeacoffee.com/sloev" target="_blank" rel="noopener">☕ buy me a coffee</a><br />
   Goober Swarm is open source (<a href="https://github.com/goober-swarm/goober-swarm/blob/main/LICENSE">MIT</a>) · <a href="https://github.com/goober-swarm/goober-swarm">github.com/goober-swarm/goober-swarm</a><br />
   Not affiliated with any of the AI providers named on this page. Their names and CLIs belong to their owners.
@@ -607,8 +609,13 @@ xdg-open http://127.0.0.1:5700   <span class="c"># Mac: open</span>
 <script>
   const EMOJI = ['💜', '🦄', '🍕', '🐙', '🌈', '🔥', '✨', '🧃', '🛸', '🍩', '🐸', '🎈', '🪩', '🧠', '🦖'];
   document.getElementById('credit').textContent = 'with ' + EMOJI[Math.floor(Math.random() * EMOJI.length)] + ' from supernihil';
+  async function copyText(t) {   // on supernihil.party the page has no origin of its own, and browsers then refuse the clipboard API
+    try { await navigator.clipboard.writeText(t); return; } catch {}
+    const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select();
+    const ok = document.execCommand('copy'); a.remove(); if (!ok) throw new Error('not copied');
+  }
   function copyMac(b) {
-    navigator.clipboard.writeText(document.getElementById('maccmd').textContent).then(() => {
+    copyText(document.getElementById('maccmd').textContent).then(() => {
       b.textContent = '✓ Copied'; setTimeout(() => { b.textContent = 'Copy the command'; }, 2000);
     });
   }

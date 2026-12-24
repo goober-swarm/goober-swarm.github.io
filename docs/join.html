@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You're invited to a Gooberverse · Goober Swarm</title>
+<link rel="canonical" href="https://supernihil.party/sites/goober/join.html" />
+<script>if (location.hostname === 'goober-swarm.github.io') location.replace('https://supernihil.party/sites/goober/join.html' + location.search + location.hash);</script>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -35,13 +37,18 @@
     <a href="docs/gooberverse.html">How the Gooberverse works</a></p>
 </div>
 <script>
+  async function copyText(t) {   // on supernihil.party the page has no origin of its own, and browsers then refuse the clipboard API
+    try { await navigator.clipboard.writeText(t); return; } catch {}
+    const a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select();
+    const ok = document.execCommand('copy'); a.remove(); if (!ok) throw new Error('not copied');
+  }
   const inv = location.hash.slice(1);
   if (!/^(endpoint[a-z2-7]+|cx\.[ybndrfg8ejkmcpqxot1uwisza345h769]{52})\.[\w-]{8,40}$/.test(inv)) {
     document.getElementById('ok').style.display = 'none'; document.getElementById('bad').style.display = '';
   } else {
     document.getElementById('open').href = 'http://127.0.0.1:5700/#join=' + encodeURIComponent(inv);
     document.getElementById('copy').onclick = e => {
-      navigator.clipboard.writeText(location.href).then(() => e.target.textContent = 'Copied ✓');
+      copyText(location.href).then(() => e.target.textContent = 'Copied ✓');
     };
   }
 </script>
