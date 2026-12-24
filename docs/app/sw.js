@@ -1,16 +1,16 @@
 // Keeps the app's own files, so that it opens without a network. It never sees tasks or conversations: those don't
 // come over HTTP. scripts/build_phone_app.py fills in the two lines below.
-const VERSION = 'dfdbcb29df82';
+const VERSION = 'd41961f02f29';
 const FILES = {
  "app.css": "sha256-rJvkkWv3du2dfdz3hEEUN8rmQYNolNrJ4webGB2OzgI=",
  "app.js": "sha256-X5nfDD7mm0d3HVdZqhacxs1R0xM0XLfgQgb4JDptRww=",
  "corvax.js": "sha256-qYvRK3/nTVXyyKp7zEBgv0aoQUfGLOt0p9T8O2p2fBY=",
- "device.js": "sha256-i3f4PVshFSSYINp7K1JRlTpcHkG4Fv2Mc0z1095aB44=",
- "index.html": "sha256-HyYifn0lRdNtecal/L0UdadyBoaiEGjkHaT5Jgmw0zc=",
+ "device.js": "sha256-wppPsdYto00ITFwyO3/nwMmZMXLh+eAsl1DnmHLidMI=",
+ "index.html": "sha256-B6xkivJjhkmCzx7vPigEpMD7fB37RD7PreaHTFoBhoQ=",
  "manifest.webmanifest": "sha256-2ZQLZ4LBlnr+2MaznuD/E7I4OYOlFNeslfOjM779R30=",
  "sample.js": "sha256-wuRJDsp/Plxm7Crbqd/fdCD6jdChf9BEwpxbH5a2jT8=",
- "screens.css": "sha256-lcbdZGLjOkImB0ZOMZ8lxGd7QhrsaA5KoJDa+k0HRmE=",
- "screens.js": "sha256-gXevBNpEEZEeVV0RYlBYYYn/6FGlCtP7wkTPmTxlyYI=",
+ "screens.css": "sha256-TDxxjX31cP8VfPZf3Fu2Nvxm8cFJf8/EZAX7zu6e3HA=",
+ "screens.js": "sha256-ePqFUggSG2Apk12YCgkjSF6xt7HUtwdxmHLWZYf+7ZU=",
  "icons/apple-touch-icon.png": "sha256-jazpJ14BGmYf4iMLTpjUIQqea3f5mbtFkeRirVkz6iE=",
  "icons/favicon-16.png": "sha256-N99rNgnbaxJ3KjfCGEQ8Nx/wwL/CVX2XVjKyMTd3OPA=",
  "icons/favicon-32.png": "sha256-QWlIfLvI7dzXHT1Tjbk0Rkjb32lYmopGhniHldUE5QY=",
