@@ -1,6 +1,6 @@
 # goober-swarm.github.io
 
-The website for [Goober Swarm](https://github.com/goober-swarm/goober-swarm), at **https://supernihil.party/sites/goober/**.
+The website for [Goober Swarm](https://github.com/goober-swarm/goober-swarm), at **https://goober.supernihil.party/**.
 GitHub Pages publishes `docs/` at goober-swarm.github.io, and supernihil.party's worker serves it from there
 (`src/sites.js` in supernihil/supernihil_site). Pages opened at goober-swarm.github.io move on to the new address, with
 the part after `#`, except the phone app: it stays at https://goober-swarm.github.io/app/, because pairing belongs to that
