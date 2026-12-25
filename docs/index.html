@@ -125,6 +125,13 @@
   @media (max-width: 640px) { pre { white-space:pre-wrap; overflow-wrap:anywhere; } }
   @media (max-width: 480px) { nav .gh, nav .coffee { display:none; } nav .menu { margin-left:auto; } }
   @media (max-width: 420px) { .wrap { padding:0 14px; } .dlcard { padding:18px 16px; } }
+  /* the FAQ */
+  .faq { display:grid; gap:10px; max-width:860px; } .faq details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:0 20px; }
+  .faq summary { cursor:pointer; padding:15px 0; font-weight:600; font-size:17px; display:flex; gap:14px; align-items:center; justify-content:space-between; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; } .faq summary span::before { content:"+"; display:inline-block; width:22px; color:var(--blue); } .faq details[open] summary span::before { content:"−"; }
+  .faq summary em { flex-shrink:0; font-style:normal; font-size:12px; padding:3px 10px; border-radius:12px; border:1px solid; } .faq em.yes { color:var(--green); } .faq em.part { color:#d29922; } .faq em.no { color:var(--orange); }
+  .faq p, .faq li { color:#c9d1d9; font-size:15px; } .faq p { margin:0 0 12px; } .faq ul { margin:0 0 12px; padding-left:22px; } .faq .who { color:var(--dim); font-size:14px; border-top:1px solid #21262d; padding:10px 0 4px; }
+  @media (max-width: 640px) { .faq summary { flex-direction:column; align-items:flex-start; gap:8px; } .faq details { padding:0 16px; } .faq summary em { margin-left:22px; } }
 </style>
 </head>
 <body>
@@ -133,7 +140,7 @@
   <b><img src="img/logo-dark-mark.png" width="30" height="30" alt="" />GOOBER SWARM</b>
   <a class="dl" href="#download">⬇ Download</a>
   <button class="menu" aria-label="Menu" aria-expanded="false" onclick="toggleMenu(this)">☰</button>
-  <span class="navlinks" onclick="if(event.target.tagName==='A')toggleMenu(document.querySelector('nav .menu'),false)"><a href="#phone">📱 Phone</a><a href="#demo">Demo</a><a href="#seeing">👁 Seeing</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#goobers">Goobers</a><a href="#start">Get started</a><a href="#mcp">MCP</a><a href="docs/" style="color:var(--fg)">📖 Docs</a></span>
+  <span class="navlinks" onclick="if(event.target.tagName==='A')toggleMenu(document.querySelector('nav .menu'),false)"><a href="#phone">Phone</a><a href="#demo">Demo</a><a href="#seeing">Seeing</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#goobers">Goobers</a><a href="#start">Get started</a><a href="#mcp">MCP</a><a href="#faq">FAQ</a><a href="docs/" style="color:var(--fg)">📖 Docs</a></span>
   <a class="gh" href="https://github.com/goober-swarm/goober-swarm">★ GitHub</a>
   <a class="coffee" href="https://buymeacoffee.com/sloev" target="_blank" rel="noopener">☕ Donate</a>
 </div></nav>
@@ -584,6 +591,71 @@ xdg-open http://127.0.0.1:5700   <span class="c"># Mac: open</span>
 }</pre>
     <div class="card"><h3>Tools</h3><p class="mono" style="font-size:14px">submit_task · get_swarm_status · get_conversation_log · message_agent · git_clone_repo · git_push_changes</p>
       <p style="margin-top:10px">Legacy SSE clients can use <code>http://127.0.0.1:5762/sse</code>.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ: is it safe to let AI agents online?</h2>
+  <p class="sub">A friend asked us hard questions about this, and they were right to. Goober Swarm is early software. Here is what can go wrong,
+    whether it can be solved, who should solve it, and the issue that tracks the fix.</p>
+  <div class="faq">
+  <details><summary><span>Can a stranger trick a Goober into visiting bad sites from my internet connection?</span><em class="part">Partly solvable</em></summary>
+    <p>Yes, that can happen. An AI model reads text and acts on it, so a web page, an issue or a file can carry hidden instructions.
+ It's called prompt injection, and every AI agent that can read the web has this problem. The request then leaves from your
+ internet address, so to the site it looks like you.</p>
+ <p>Nobody can stop it completely today. What we can do is limit where a Goober can go, so that a trick leads nowhere. A list of
+ allowed sites is planned, and so is asking you before anything risky once a Goober has read the open web.</p>
+    <p class="who"><b>Who:</b> Goober Swarm limits it. You choose what to allow.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: allowed sites only</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/352">#352: ask after reading the web</a></p>
+  </details>
+  <details><summary><span>Doesn't the virtual machine protect me?</span><em class="yes">Solvable</em></summary>
+    <p>It protects your files, not your internet connection. Goobers work in the VM and can't open your own documents, but the VM goes
+ online through your connection. Its browser is kept away from your home network. Commands and the AI tools
+ themselves are not yet: they can reach other devices at home and services on your computer.</p>
+    <p class="who"><b>Who:</b> Goober Swarm.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: send everything through one filter</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/349">#349: command sandbox on by default</a></p>
+  </details>
+  <details><summary><span>Does letting AI models use tools mean they can send any request they like?</span><em class="yes">Solvable</em></summary>
+    <p>Today, more than they should. The model itself runs at its provider and only asks for things. The swarm's own tools do the work,
+ and by default commands that can change something wait for your OK. But fetching a public web page doesn't ask, and some of the AI tools
+ also bring web or command tools of their own, which the swarm hasn't switched off.</p>
+    <p class="who"><b>Who:</b> Goober Swarm. The provider is responsible for its own servers.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/351">#351: switch off the AI tools' own tools</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: allowed sites only</a></p>
+  </details>
+  <details><summary><span>Could illegal material end up on my computer?</span><em class="part">Partly solvable</em></summary>
+    <p>It's possible. When a Goober reads a page, the VM's browser also loads the pictures on it, and can keep copies on the VM's disk.
+ That isn't needed to read text. The plan is to skip pictures and media, throw the browser's data away after each page, and turn
+ safe search on. That removes the most likely way, but no filter catches everything.</p>
+    <p class="who"><b>Who:</b> Goober Swarm. You decide which tasks and sites you give it.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/350">#350: keep nothing, load no pictures</a></p>
+  </details>
+  <details><summary><span>Could I show that it was the swarm and not me?</span><em class="part">Partly solvable</em></summary>
+    <p>Only in part today. Each task's conversation shows the pages its Goobers opened and the commands they ran, but not every connection
+ behind them. A full log is planned: which site, when, which task and which Goober. It would help you explain what happened. It's
+ a record from your own computer, though, so it isn't proof by itself, and what counts legally depends on where you live.</p>
+    <p class="who"><b>Who:</b> Goober Swarm keeps the log. You keep it safe.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/348">#348: log every connection</a></p>
+  </details>
+  <details><summary><span>Why not send everything through Tor or a VPN?</span><em class="no">Not a fix</em></summary>
+    <p>It hides your address, but the Goober still does the same thing: it still downloads the material, and it can still be tricked.
+ With Tor, many sites also block you or ask for a CAPTCHA, and the last computer on the way can read or change traffic that isn't encrypted.
+ A VPN or a separate network is a fine extra if you want to keep the swarm apart from your home connection. Limits and a log come first.</p>
+    <p class="who"><b>Who:</b> You, if you want it.</p>
+  </details>
+  <details><summary><span>Isn't this true of all software I didn't write myself?</span><em class="part">Partly solvable</em></summary>
+    <p>Partly. Any program could do something bad behind your back, and the VM build downloads other people's programs too. We can
+ pin and check those downloads. But an AI agent adds something new: ordinary software does what its maker wrote, while an agent can be steered
+ by a stranger whose text it happens to read. That's why it needs tighter limits than a normal program.</p>
+    <p class="who"><b>Who:</b> Goober Swarm for what it installs. The makers for their own programs.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/353">#353: check every download</a></p>
+  </details>
+  <details><summary><span>So who is responsible for what?</span></summary>
+    <ul><li><b>Goober Swarm:</b> safe defaults, limits that hold even when a model is fooled, a log, and honest documentation.</li>
+ <li><b>You, who run it:</b> what you ask for, which sites, accounts and commands you allow, your network, and keeping it updated.</li>
+ <li><b>The AI providers:</b> their models, and the searches they run on their own servers.</li></ul>
+ <p>This is how we split the work, not legal advice. The software is open source and comes without a warranty.</p>
+    <p class="who"><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/354">#354: one clear security page</a></p>
+  </details>
+  <details><summary><span>What should I do until the fixes are in?</span><em class="yes">You can do this now</em></summary>
+    <ul><li>In <b>Settings</b>, set <b>Where commands run</b> to <b>Sandbox</b>, and keep <b>Running commands</b> on <b>Ask me</b>.</li>
+ <li>Give it your own projects, not code or issues from strangers.</li>
+ <li>Use separate accounts and keys with few rights, not your most important ones.</li>
+ <li>For more distance, run it on a separate network, such as a guest Wi-Fi.</li></ul>
+  </details>
   </div>
 </div></section>
 
