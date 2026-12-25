@@ -597,64 +597,68 @@ xdg-open http://127.0.0.1:5700   <span class="c"># Mac: open</span>
 <section id="faq"><div class="wrap">
   <h2>FAQ: is it safe to let AI agents online?</h2>
   <p class="sub">A friend asked us hard questions about this, and they were right to. Goober Swarm is early software. Here is what can go wrong,
-    whether it can be solved, who should solve it, and the issue that tracks the fix.</p>
+    what we have built against it, what is left, and who should deal with it.</p>
   <div class="faq">
-  <details><summary><span>Can a stranger trick a Goober into visiting bad sites from my internet connection?</span><em class="part">Partly solvable</em></summary>
-    <p>Yes, that can happen. An AI model reads text and acts on it, so a web page, an issue or a file can carry hidden instructions.
+  <details><summary><span>Can a stranger trick a Goober into visiting bad sites from my internet connection?</span><em class="part">Limited, not gone</em></summary>
+    <p>Yes, a stranger can try. An AI model reads text and acts on it, so a web page, an issue or a file can carry hidden instructions.
  It's called prompt injection, and every AI agent that can read the web has this problem. The request then leaves from your
  internet address, so to the site it looks like you.</p>
- <p>Nobody can stop it completely today. What we can do is limit where a Goober can go, so that a trick leads nowhere. A list of
- allowed sites is planned, and so is asking you before anything risky once a Goober has read the open web.</p>
-    <p class="who"><b>Who:</b> Goober Swarm limits it. You choose what to allow.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: allowed sites only</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/352">#352: ask after reading the web</a></p>
+ <p>Nobody can stop the trick itself today, so the swarm limits where it can lead. Commands, AI tools and git reach only a list of
+ allowed sites, and a new site asks you first. Once a task has read a stranger's text, it asks before it changes or publishes anything.
+ The browser may still open any public page, unless you switch it to the list too.</p>
+    <p class="who"><b>Who:</b> Goober Swarm limits it. You choose what to allow.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: allowed sites</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/352">#352: ask after reading a stranger's text</a></p>
   </details>
-  <details><summary><span>Doesn't the virtual machine protect me?</span><em class="yes">Solvable</em></summary>
-    <p>It protects your files, not your internet connection. Goobers work in the VM and can't open your own documents, but the VM goes
- online through your connection. Its browser is kept away from your home network. Commands and the AI tools
- themselves are not yet: they can reach other devices at home and services on your computer.</p>
-    <p class="who"><b>Who:</b> Goober Swarm.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: send everything through one filter</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/349">#349: command sandbox on by default</a></p>
+  <details><summary><span>Doesn't the virtual machine protect me?</span><em class="yes">Solved</em></summary>
+    <p>It protects your files. Goobers work in the VM and can't open your own documents. But the VM goes online through your connection,
+ so the VM alone wasn't enough. Now everything the Goobers do online leaves through one filter, which refuses your home network,
+ your private Tailscale network and the computer that runs the VM. Commands run in a sandbox without your logins.</p>
+    <p class="who"><b>Who:</b> Goober Swarm.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: one filtered way out</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/349">#349: command sandbox on by default</a></p>
   </details>
-  <details><summary><span>Does letting AI models use tools mean they can send any request they like?</span><em class="yes">Solvable</em></summary>
-    <p>Today, more than they should. The model itself runs at its provider and only asks for things. The swarm's own tools do the work,
- and by default commands that can change something wait for your OK. But fetching a public web page doesn't ask, and some of the AI tools
- also bring web or command tools of their own, which the swarm hasn't switched off.</p>
-    <p class="who"><b>Who:</b> Goober Swarm. The provider is responsible for its own servers.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/351">#351: switch off the AI tools' own tools</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: allowed sites only</a></p>
+  <details><summary><span>Does letting AI models use tools mean they can send any request they like?</span><em class="yes">Mostly solved</em></summary>
+    <p>No. The model itself runs at its provider and only asks for things. The swarm's own tools do the work, inside the limits above.
+ The AI tools' own web and command tools are switched off, and each gets only its own provider's key.</p>
+ <p>We have seen this work for Claude Code, Grok and Codex. Antigravity, Rovo Dev, Kiro and Amp can't be tested without an account, so
+ the app marks them as unchecked. The filter holds for them too.</p>
+    <p class="who"><b>Who:</b> Goober Swarm. The provider is responsible for its own servers.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/351">#351: the AI tools' own tools are off</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: allowed sites</a></p>
   </details>
-  <details><summary><span>Could illegal material end up on my computer?</span><em class="part">Partly solvable</em></summary>
-    <p>It's possible. When a Goober reads a page, the VM's browser also loads the pictures on it, and can keep copies on the VM's disk.
- That isn't needed to read text. The plan is to skip pictures and media, throw the browser's data away after each page, and turn
- safe search on. That removes the most likely way, but no filter catches everything.</p>
-    <p class="who"><b>Who:</b> Goober Swarm. You decide which tasks and sites you give it.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/350">#350: keep nothing, load no pictures</a></p>
+  <details><summary><span>Could illegal material end up on my computer?</span><em class="part">Much less likely</em></summary>
+    <p>It can't be ruled out, but the most likely way is closed. When a Goober reads a page, only text is loaded, no pictures or video, and
+ the browser forgets everything afterwards. Searches leave out explicit results, and you can turn on a filter that refuses known bad sites.
+ A screenshot does load the page's pictures, and no filter catches everything.</p>
+    <p class="who"><b>Who:</b> Goober Swarm. You decide which tasks and sites you give it.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/350">#350: the browser keeps nothing</a></p>
   </details>
-  <details><summary><span>Could I show that it was the swarm and not me?</span><em class="part">Partly solvable</em></summary>
-    <p>Only in part today. Each task's conversation shows the pages its Goobers opened and the commands they ran, but not every connection
- behind them. A full log is planned: which site, when, which task and which Goober. It would help you explain what happened. It's
- a record from your own computer, though, so it isn't proof by itself, and what counts legally depends on where you live.</p>
-    <p class="who"><b>Who:</b> Goober Swarm keeps the log. You keep it safe.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/348">#348: log every connection</a></p>
+  <details><summary><span>Could I show that it was the swarm and not me?</span><em class="part">Partly solved</em></summary>
+    <p>There is a log now: which site, when, how much, which task and which Goober, also for what was refused. Goobers can't read or change it,
+ and you can save it from Settings. It helps you explain what happened. It's a record from your own computer, though, so it isn't proof
+ by itself, and what counts legally depends on where you live.</p>
+    <p class="who"><b>Who:</b> Goober Swarm keeps the log. You keep it safe.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/348">#348: a log of every connection</a></p>
   </details>
   <details><summary><span>Why not send everything through Tor or a VPN?</span><em class="no">Not a fix</em></summary>
     <p>It hides your address, but the Goober still does the same thing: it still downloads the material, and it can still be tricked.
  With Tor, many sites also block you or ask for a CAPTCHA, and the last computer on the way can read or change traffic that isn't encrypted.
- A VPN or a separate network is a fine extra if you want to keep the swarm apart from your home connection. Limits and a log come first.</p>
+ A VPN or a separate network is a fine extra if you want to keep the swarm apart from your home connection. Limits and a log do more.</p>
     <p class="who"><b>Who:</b> You, if you want it.</p>
   </details>
-  <details><summary><span>Isn't this true of all software I didn't write myself?</span><em class="part">Partly solvable</em></summary>
-    <p>Partly. Any program could do something bad behind your back, and the VM build downloads other people's programs too. We can
- pin and check those downloads. But an AI agent adds something new: ordinary software does what its maker wrote, while an agent can be steered
- by a stranger whose text it happens to read. That's why it needs tighter limits than a normal program.</p>
-    <p class="who"><b>Who:</b> Goober Swarm for what it installs. The makers for their own programs.<br /><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/353">#353: check every download</a></p>
+  <details><summary><span>Isn't this true of all software I didn't write myself?</span><em class="part">Partly solved</em></summary>
+    <p>Partly. Any program could do something bad behind your back, and the VM holds other people's programs too. Each of them now has a fixed
+ version and a checksum, and one that was changed on the way isn't installed. But an AI agent adds something new: ordinary software does what its maker wrote, while an agent can be steered
+ by a stranger whose text it happens to read. That's why it has tighter limits than a normal program.</p>
+    <p class="who"><b>Who:</b> Goober Swarm for what it installs. The makers for their own programs.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/353">#353: every download is checked</a></p>
   </details>
   <details><summary><span>So who is responsible for what?</span></summary>
     <ul><li><b>Goober Swarm:</b> safe defaults, limits that hold even when a model is fooled, a log, and honest documentation.</li>
  <li><b>You, who run it:</b> what you ask for, which sites, accounts and commands you allow, your network, and keeping it updated.</li>
  <li><b>The AI providers:</b> their models, and the searches they run on their own servers.</li></ul>
- <p>This is how we split the work, not legal advice. The software is open source and comes without a warranty.</p>
-    <p class="who"><b>Planned:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/354">#354: one clear security page</a></p>
+ <p><a href="docs/security.html">Security and risks</a> in the docs goes through each risk. This is how we split the work, not legal advice. The software is open source and comes without a warranty.</p>
+    <p class="who"><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/354">#354: one clear security page</a></p>
   </details>
-  <details><summary><span>What should I do until the fixes are in?</span><em class="yes">You can do this now</em></summary>
-    <ul><li>In <b>Settings</b>, set <b>Where commands run</b> to <b>Sandbox</b>, and keep <b>Running commands</b> on <b>Ask me</b>.</li>
+  <details><summary><span>What should I do myself?</span><em class="yes">You can do this now</em></summary>
+    <ul><li>Already have a swarm? Update, run <code>./vm.sh rebuild</code> once, and answer the questions the app shows. New ones start with the limits on.</li>
+ <li>Keep <b>Running commands</b> on <b>Ask me</b>, and read what you allow.</li>
  <li>Give it your own projects, not code or issues from strangers.</li>
  <li>Use separate accounts and keys with few rights, not your most important ones.</li>
  <li>For more distance, run it on a separate network, such as a guest Wi-Fi.</li></ul>
+ <p>More advice, and what to do if something looks wrong: <a href="docs/security.html#advice">Security and risks</a>.</p>
   </details>
   </div>
 </div></section>
