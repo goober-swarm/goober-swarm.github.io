@@ -605,10 +605,18 @@ xdg-open http://127.0.0.1:5700   <span class="c"># Mac: open</span>
  internet address, so to the site it looks like you.</p>
  <p>Nobody can stop the trick itself today, so the swarm limits where it can lead. Commands, AI tools and git reach only a list of
  allowed sites, and a new site asks you first. Once a task has read a stranger's text, it asks before it changes or publishes anything.
- Each question says who asks, why, and what yes and no lead to. If that is too many questions, you can let another Goober judge and
- be asked only when something looks fishy; it can be wrong. A question you don't answer counts as a no.
  The browser may still open any public page, unless you switch it to the list too.</p>
-    <p class="who"><b>Who:</b> Goober Swarm limits it. You choose what to allow.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: allowed sites</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/352">#352: ask after reading a stranger's text</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/361">#361: fewer questions</a></p>
+    <p class="who"><b>Who:</b> Goober Swarm limits it. You choose what to allow.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/347">#347: allowed sites</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/352">#352: ask after reading a stranger's text</a></p>
+  </details>
+  <details><summary><span>Do I have to answer questions all day?</span><em class="yes">You choose</em></summary>
+    <p>No. There are three levels: ask me about everything, which is how it starts; let another Goober judge, and ask me only when something looks
+ fishy; or never ask, and refuse what looks fishy. <b>The judge is an AI model too, so it can be wrong or be fooled.</b> Some things it can
+ never allow, such as uploads, anything with keys, and code that runs straight from a download.</p>
+ <p>Each question says who asks, for which task, the command, and what yes and no lead to. A site also gets a label, such as “usage tracking,
+ I'd say No”. That label comes from a list of known names, so it's a hint and not a check. A ring shows the time left: after 15 minutes
+ without an answer it counts as a no, and the Goober finds another way. You can answer on your <a href="docs/phone-app.html">paired phone</a>
+ too, where a site can be allowed for an hour but never for good.</p>
+    <p class="who"><b>Who:</b> You pick the level. Goober Swarm sets the limits around it.<br /><b>Built:</b> <a href="https://github.com/goober-swarm/goober-swarm/issues/361">#361: levels, labels and an expiry</a> · <a href="https://github.com/goober-swarm/goober-swarm/issues/358">#358: clearer questions about sites</a></p>
   </details>
   <details><summary><span>Doesn't the virtual machine protect me?</span><em class="yes">Solved</em></summary>
     <p>It protects your files. Goobers work in the VM and can't open your own documents. But the VM goes online through your connection,
@@ -641,6 +649,15 @@ xdg-open http://127.0.0.1:5700   <span class="c"># Mac: open</span>
  A VPN or a separate network is a fine extra if you want to keep the swarm apart from your home connection. Limits and a log do more.</p>
     <p class="who"><b>Who:</b> You, if you want it.</p>
   </details>
+  <details><summary><span>Can I keep it apart from my own computer and accounts?</span><em class="yes">You can do this now</em></summary>
+    <p>Yes, and it's the strongest thing you can do yourself. Put the swarm on a spare laptop with nothing else on it. Give it accounts and keys
+ made only for the swarm, where the provider allows that, with few rights and a spending limit. Leave it plugged in at home, and start tasks and answer
+ its questions from your <a href="docs/phone-app.html">paired phone</a>.</p>
+ <p>If a Goober is tricked then, it finds none of your files and none of your own logins. Use a network that you own or have permission to use,
+ ideally a guest network. <b>The requests still come from that connection</b>, so whoever owns it is the one a site sees. This limits the damage; it doesn't
+ make anyone anonymous.</p>
+    <p class="who"><b>Who:</b> You, if you want it.</p>
+  </details>
   <details><summary><span>Isn't this true of all software I didn't write myself?</span><em class="part">Partly solved</em></summary>
     <p>Partly. Any program could do something bad behind your back, and the VM holds other people's programs too. Each of them now has a fixed
  version and a checksum, and one that was changed on the way isn't installed. But an AI agent adds something new: ordinary software does what its maker wrote, while an agent can be steered
@@ -656,10 +673,10 @@ xdg-open http://127.0.0.1:5700   <span class="c"># Mac: open</span>
   </details>
   <details><summary><span>What should I do myself?</span><em class="yes">You can do this now</em></summary>
     <ul><li>Already have a swarm? Update, run <code>./vm.sh rebuild</code> once, and answer the questions the app shows. New ones start with the limits on.</li>
- <li>Keep <b>Running commands</b> on <b>Ask me</b>, and read what you allow.</li>
+ <li>Keep <b>Running commands</b> on <b>Ask me</b>, and read what you allow. If the questions tire you, let a Goober judge before you allow everything.</li>
  <li>Give it your own projects, not code or issues from strangers.</li>
  <li>Use separate accounts and keys with few rights, not your most important ones.</li>
- <li>For more distance, run it on a separate network, such as a guest Wi-Fi.</li></ul>
+ <li>For more distance, run it on a spare computer and a separate network, such as a guest Wi-Fi.</li></ul>
  <p>More advice, and what to do if something looks wrong: <a href="docs/security.html#advice">Security and risks</a>.</p>
   </details>
   </div>
